@@ -1,0 +1,3 @@
+report/** linguist-documentation
+index.html linguist-documentation
+*.sql linguist-detectable=true
