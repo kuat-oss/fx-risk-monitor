@@ -1,0 +1,7 @@
+scenario,window,what_happened,fund_fx_return,pnl_on_current_nav,worst_currency,worst_currency_move
+2008 financial crisis,2008-07-16 to 2008-11-20,Flight to the dollar after Lehman,-0.152685,-152685301.847039,AUD,-0.368066
+Euro debt crisis,2009-11-26 to 2010-06-07,Greece and the euro selloff,-0.130976,-130976416.232949,EUR,-0.207247
+Swiss franc unpeg,2015-01-15 to 2015-01-15,SNB drops the EUR/CHF floor in one day,0.007,6999765.995152,EUR,-0.017629
+Brexit vote,2016-06-24 to 2016-06-27,Sterling after the referendum,-0.023987,-23986800.717171,GBP,-0.106926
+COVID shock,2020-03-09 to 2020-03-23,Dash for dollars in March 2020,-0.067774,-67773600.841872,NOK,-0.181387
+2022 dollar surge,2022-01-03 to 2022-09-27,"Fed hikes, dollar at a 20-year high",-0.15389,-153890117.278538,JPY,-0.204132

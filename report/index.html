@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily FX Risk Report</title>
+<style>
+body { margin:0; background:#f4f5f7; color:#1f2328; font-family: Inter, -apple-system, Segoe UI, Roboto, sans-serif; line-height:1.45; }
+.wrap { max-width:1080px; margin:0 auto; padding:24px 16px 48px; }
+h1 { font-size:22px; margin:0; } h2 { font-size:15px; margin:0 0 8px; }
+.sub { color:#656d76; font-size:13px; margin:4px 0 0; }
+.kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:18px 0; }
+.kpi, .card { background:#fff; border:1px solid #e3e6ea; border-radius:10px; padding:14px; }
+.kpi .l { font-size:12px; color:#656d76; } .kpi .v { font-size:22px; font-weight:700; margin:2px 0; } .kpi .d { font-size:12px; color:#656d76; }
+.card { margin-bottom:16px; overflow-x:auto; }
+.row { display:grid; grid-template-columns:2fr 1fr; gap:16px; }
+img { max-width:100%; height:auto; display:block; }
+table { border-collapse:collapse; width:100%; font-size:13px; }
+th, td { padding:6px 8px; border-bottom:1px solid #e3e6ea; text-align:left; white-space:nowrap; }
+th { color:#656d76; font-weight:500; } td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+.pos { color:#2e7d4f; } .neg { color:#c23b32; }
+.badge { padding:1px 8px; border-radius:999px; font-size:12px; }
+.good { background:#dff2e8; } .warn { background:#fbf0d6; } .bad { background:#fbe3e1; }
+.note { font-size:13px; color:#3d434b; margin:8px 0 0; }
+footer { font-size:12px; color:#656d76; margin-top:20px; }
+@media (max-width:760px) { .kpis { grid-template-columns:1fr 1fr; } .row { grid-template-columns:1fr; } }
+</style></head><body><div class="wrap">
+<h1>Daily FX risk report: 30 Oct 2026</h1>
+<p class="sub">International Equity Fund (illustrative) · NAV $1.0bn · base currency USD · currency risk only (no equity moves)</p>
+<div class="kpis"><div class='kpi'><div class='l'>1-day VaR (99%)</div><div class='v'>$6.6M</div><div class='d'>0.66% of NAV</div></div><div class='kpi'><div class='l'>Expected shortfall (99%)</div><div class='v'>$8.8M</div><div class='d'>average loss on the worst 1% of days, last 250</div></div><div class='kpi'><div class='l'>VaR limit used</div><div class='v'>55%</div><div class='d'>limit $12.0M</div></div><div class='kpi'><div class='l'>Backtest, last 250 days</div><div class='v'>2 exceptions</div><div class='d'><span class='badge good'>Green zone</span></div></div><div class='kpi'><div class='l'>Volatility, 63 days</div><div class='v'>4.4%</div><div class='d'>annualized</div></div><div class='kpi'><div class='l'>Avg correlation, 63 days</div><div class='v'>0.53</div><div class='d'>between the fund's currencies</div></div></div>
+
+<div class="card"><h2>Currency exposures</h2>
+<table><tr><th>Currency</th><th class='n'>Weight</th><th class='n'>Exposure</th><th class='n'>1 day</th><th class='n'>1 month</th><th class='n'>Year to date</th><th class='n'>Share of VaR</th></tr><tr><td>EUR</td><td class='n '>32%</td><td class='n '>$320.0M</td><td class='n '>0.0%</td><td class='n neg'>-1.6%</td><td class='n neg'>-4.9%</td><td class='n '>33%</td></tr><tr><td>JPY</td><td class='n '>22%</td><td class='n '>$220.0M</td><td class='n pos'>+0.2%</td><td class='n neg'>-0.1%</td><td class='n neg'>-0.4%</td><td class='n '>23%</td></tr><tr><td>GBP</td><td class='n '>14%</td><td class='n '>$140.0M</td><td class='n pos'>+0.2%</td><td class='n pos'>+1.0%</td><td class='n neg'>-0.4%</td><td class='n '>16%</td></tr><tr><td>CHF</td><td class='n '>10%</td><td class='n '>$100.0M</td><td class='n pos'>+0.4%</td><td class='n pos'>+1.4%</td><td class='n neg'>-3.6%</td><td class='n '>12%</td></tr><tr><td>AUD</td><td class='n '>7%</td><td class='n '>$70.0M</td><td class='n '>0.0%</td><td class='n pos'>+1.2%</td><td class='n pos'>+5.5%</td><td class='n '>4%</td></tr><tr><td>SEK</td><td class='n '>3%</td><td class='n '>$30.0M</td><td class='n pos'>+0.2%</td><td class='n pos'>+1.7%</td><td class='n neg'>-6.2%</td><td class='n '>4%</td></tr><tr><td>DKK</td><td class='n '>3%</td><td class='n '>$30.0M</td><td class='n '>0.0%</td><td class='n neg'>-1.6%</td><td class='n neg'>-4.9%</td><td class='n '>3%</td></tr><tr><td>HKD</td><td class='n '>3%</td><td class='n '>$30.0M</td><td class='n '>0.0%</td><td class='n '>0.0%</td><td class='n neg'>-0.8%</td><td class='n '>0%</td></tr><tr><td>CAD</td><td class='n '>2%</td><td class='n '>$20.0M</td><td class='n pos'>+0.1%</td><td class='n pos'>+1.8%</td><td class='n neg'>-1.8%</td><td class='n '>2%</td></tr><tr><td>SGD</td><td class='n '>2%</td><td class='n '>$20.0M</td><td class='n pos'>+0.2%</td><td class='n '>0.0%</td><td class='n pos'>+0.6%</td><td class='n '>1%</td></tr><tr><td>NOK</td><td class='n '>1%</td><td class='n '>$10.0M</td><td class='n pos'>+0.6%</td><td class='n pos'>+4.3%</td><td class='n pos'>+9.5%</td><td class='n '>1%</td></tr><tr><td>NZD</td><td class='n '>1%</td><td class='n '>$10.0M</td><td class='n pos'>+0.1%</td><td class='n neg'>-0.1%</td><td class='n neg'>-2.1%</td><td class='n '>1%</td></tr></table>
+<p class="note">Moves are the currency's value in USD: positive means the currency strengthened, which is a gain for the fund.
+Share of VaR uses the EWMA covariance, so currencies that move together (EUR, DKK, CHF, SEK) add more risk than their weights alone suggest.</p></div>
+
+<div class="row">
+<div class="card"><h2>P&amp;L vs VaR</h2><img src="pnl_vs_var.png" alt="Daily P&L vs VaR"></div>
+<div class="card"><h2>Where the risk comes from</h2><img src="var_contribution.png" alt="VaR contribution"></div>
+</div>
+
+<div class="card"><h2>VaR model backtest, Mar 2001 - Oct 2026</h2>
+<table><tr><th>Model</th><th class='n'>Days tested</th><th class='n'>Exceptions</th><th class='n'>Exception rate</th><th class='n'>Kupiec p-value</th><th>Result</th><th class='n'>Days in yellow or red zone</th><th class='n'>Average VaR</th></tr><tr><td>EWMA, normal</td><td class='n '>6,418</td><td class='n '>95</td><td class='n '>1.48%</td><td class='n '>0.000</td><td class='bad'>Fail</td><td class='n '>27%</td><td class='n '>$10.0M</td></tr><tr><td>Historical, 250 days</td><td class='n '>6,418</td><td class='n '>92</td><td class='n '>1.43%</td><td class='n '>0.001</td><td class='bad'>Fail</td><td class='n '>31%</td><td class='n '>$10.5M</td></tr><tr><td>Filtered historical simulation</td><td class='n '>6,418</td><td class='n '>80</td><td class='n '>1.25%</td><td class='n '>0.056</td><td class='good'>Pass</td><td class='n '>16%</td><td class='n '>$10.6M</td></tr></table>
+<p class="note">A 99% VaR should be exceeded on about 1% of days. Kupiec's test checks whether the exception rate is consistent with 1%
+(p &lt; 0.05 means the model is rejected). The yellow/red zone column uses the Basel traffic light: 5+ exceptions in 250 days.
+The worst single day in the test was 15 Dec 2016 (-$24.8M).</p></div>
+
+<div class="card"><h2>Stress scenarios on today's NAV</h2>
+<table><tr><th>Scenario</th><th>Window</th><th>What happened</th><th class='n'>Fund FX return</th><th class='n'>P&amp;L</th><th>Worst currency</th><th class='n'>Its move</th></tr><tr><td>2008 financial crisis</td><td>2008-07-16 to 2008-11-20</td><td>Flight to the dollar after Lehman</td><td class='n neg'>-15.3%</td><td class='n '>-$152.7M</td><td>AUD</td><td class='n neg'>-36.8%</td></tr><tr><td>Euro debt crisis</td><td>2009-11-26 to 2010-06-07</td><td>Greece and the euro selloff</td><td class='n neg'>-13.1%</td><td class='n '>-$131.0M</td><td>EUR</td><td class='n neg'>-20.7%</td></tr><tr><td>Swiss franc unpeg</td><td>2015-01-15 to 2015-01-15</td><td>SNB drops the EUR/CHF floor in one day</td><td class='n pos'>+0.7%</td><td class='n '>$7.0M</td><td>EUR</td><td class='n neg'>-1.8%</td></tr><tr><td>Brexit vote</td><td>2016-06-24 to 2016-06-27</td><td>Sterling after the referendum</td><td class='n neg'>-2.4%</td><td class='n '>-$24.0M</td><td>GBP</td><td class='n neg'>-10.7%</td></tr><tr><td>COVID shock</td><td>2020-03-09 to 2020-03-23</td><td>Dash for dollars in March 2020</td><td class='n neg'>-6.8%</td><td class='n '>-$67.8M</td><td>NOK</td><td class='n neg'>-18.1%</td></tr><tr><td>2022 dollar surge</td><td>2022-01-03 to 2022-09-27</td><td>Fed hikes, dollar at a 20-year high</td><td class='n neg'>-15.4%</td><td class='n '>-$153.9M</td><td>JPY</td><td class='n neg'>-20.4%</td></tr></table>
+<p class="note">Each scenario replays the actual currency moves of that period on today's portfolio.</p></div>
+
+<div class="card"><h2>Hedging: how much risk does each hedge ratio remove?</h2>
+<table><tr><th class='n'>Hedge ratio</th><th class='n'>Annual volatility</th><th class='n'>Worst calendar year</th><th class='n'>Worst peak to trough</th></tr><tr><td class='n '>0%</td><td class='n '>7.1%</td><td class='n '>-11.0%</td><td class='n '>-34.3%</td></tr><tr><td class='n '>50%</td><td class='n '>3.6%</td><td class='n '>-5.6%</td><td class='n '>-18.5%</td></tr><tr><td class='n '>100%</td><td class='n '>0.0%</td><td class='n '>0.0%</td><td class='n '>0.0%</td></tr></table>
+<p class="note">Risk only. The cost or gain from hedging depends on interest-rate differences (forward points), which are not in this data.</p></div>
+
+<div class="card"><h2>Volatility over time</h2><img src="rolling_vol.png" alt="Rolling volatility"></div>
+
+<div class="card"><h2>Data checks</h2>
+<table><tr><th>Check</th><th>Result</th><th>Note</th></tr><tr><td>Raw rows</td><td>274031</td><td>all countries, 1971 onward</td></tr><tr><td>Missing values (holidays, no fixing)</td><td>11136</td><td>dropped; the risk engine uses days where the Fed published rates</td></tr><tr><td>Duplicate date + country rows</td><td>0</td><td>expect 0</td></tr><tr><td>Non-positive rates</td><td>0</td><td>expect 0</td></tr><tr><td>Venezuela rows excluded</td><td>7000</td><td>currency redenominated in 2008, 2018 and 2021</td></tr><tr><td>Quote convention</td><td>all units per USD</td><td>the source README says EUR, GBP, AUD, NZD are USD per unit; values show they were already inverted</td></tr><tr><td>Last date</td><td>2026-10-30</td><td></td></tr></table></div>
+
+<footer>Data: Federal Reserve H.10 daily exchange rates (via FRED and the datasets/exchange-rates mirror), Jan 1999 - Oct 2026.
+Portfolio weights and the VaR limit are assumptions for illustration, not an actual fund. By Kuat Otarbayev.</footer>
+</div></body></html>
