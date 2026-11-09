@@ -1,0 +1,25 @@
+# Illustrative portfolio: currency mix of a developed-markets ex-US equity fund.
+# These weights are assumptions for the analysis, not an actual fund's holdings.
+fund_name: "International Equity Fund (illustrative)"
+base_currency: USD
+nav_usd: 1000000000
+
+weights:
+  EUR: 0.32
+  JPY: 0.22
+  GBP: 0.14
+  CHF: 0.10
+  AUD: 0.07
+  SEK: 0.03
+  DKK: 0.03
+  HKD: 0.03
+  CAD: 0.02
+  SGD: 0.02
+  NOK: 0.01
+  NZD: 0.01
+
+risk:
+  var_confidence: 0.99
+  var_window_days: 250
+  ewma_lambda: 0.94
+  var_limit_usd: 12000000   # 1-day 99% VaR limit used for the utilization gauge
