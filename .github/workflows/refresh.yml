@@ -1,0 +1,54 @@
+name: weekly data refresh
+
+on:
+  schedule:
+    - cron: "17 14 * * 1"   # Mondays, after the Fed's weekly H.10 release
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Download the latest Fed H.10 rates
+        run: |
+          old=$(wc -l < data/raw/fed_h10_daily.csv)
+          curl -sSfL -o /tmp/daily.csv https://raw.githubusercontent.com/datasets/exchange-rates/main/data/daily.csv
+          new=$(wc -l < /tmp/daily.csv)
+          # never replace the data with a shorter or broken file
+          if [ "$new" -lt "$old" ]; then echo "new file has fewer rows ($new < $old), skipping"; exit 1; fi
+          head -1 /tmp/daily.csv | grep -q "Date,Country,Exchange rate"
+          mv /tmp/daily.csv data/raw/fed_h10_daily.csv
+
+      - name: Tests
+        run: python -m pytest -q
+
+      - name: Rebuild the report and README numbers
+        run: PYTHONPATH=src python -m fxrisk.report
+
+      - name: Commit if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "Kuat Otarbayev"
+          git config user.email "235184842+kuat-oss@users.noreply.github.com"
+          git add data report README.md
+          if git diff --cached --quiet; then echo "no new data this week"; exit 0; fi
+          last=$(tail -1 data/raw/fed_h10_daily.csv | cut -d, -f1)
+          git commit -m "weekly refresh: fed rates through $last"
+          git push
+          # pushes made with the workflow token don't start a Pages build on their own
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
