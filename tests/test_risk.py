@@ -77,3 +77,11 @@ def test_full_hedge_removes_currency_risk(market):
     h = scenarios.hedge_comparison(port).set_index("hedge_ratio")
     assert h.loc[1.0, "annual_volatility"] == 0
     assert h.loc[0.5, "annual_volatility"] == pytest.approx(h.loc[0.0, "annual_volatility"] / 2)
+
+
+def test_readme_block_replacement():
+    from fxrisk.report import replace_block
+    text = "a\n<!-- x:start -->\nold\n<!-- x:end -->\nb"
+    out = replace_block(text, "x", "new")
+    assert out == "a\n<!-- x:start -->\nnew\n<!-- x:end -->\nb"
+    assert replace_block(out, "x", "new") == out  # running twice changes nothing

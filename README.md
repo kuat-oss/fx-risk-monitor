@@ -21,17 +21,23 @@ Tools: SQL (DuckDB), Python (pandas, NumPy, SciPy), pytest, GitHub Actions.
 
 ## What I found
 
-**The plain VaR models fail their backtest; filtered historical simulation passes.** A 99% VaR should be breached on about 1% of days. I tested three models over 6,418 trading days (Mar 2001 - Oct 2026), each using only data available the day before:
+**The plain VaR models fail their backtest; filtered historical simulation comes closest to the 1% target.** A 99% VaR should be breached on about 1% of days. I tested three models on every trading day since March 2001, each using only data available the day before:
 
+<!-- backtest:start -->
 | Model | Exceptions | Rate | Kupiec p-value | Days in Basel yellow/red zone | Average VaR |
 |---|---:|---:|---:|---:|---:|
-| EWMA, normal distribution | 95 | 1.48% | 0.000 (fail) | 27% | $10.0M |
-| Historical, 250 days | 92 | 1.43% | 0.001 (fail) | 31% | $10.5M |
-| Filtered historical simulation | 80 | 1.25% | 0.056 (pass) | 16% | $10.6M |
+| EWMA, normal | 96 | 1.49% | 0.000 (fail) | 27% | $10.0M |
+| Historical, 250 days | 93 | 1.45% | 0.001 (fail) | 31% | $10.5M |
+| Filtered historical simulation | 81 | 1.26% | 0.045 (fail) | 16% | $10.6M |
 
-Currency returns have fatter tails than a normal distribution, so the EWMA model is too optimistic on bad days. Plain historical VaR reacts too slowly when markets change. Filtered historical simulation keeps the real shape of past returns but scales them to today's volatility. It passes Kupiec's test and spends about half as much time in the Basel yellow zone, for roughly the same average VaR as plain historical.
+6,433 trading days tested, Mar 2001 - Nov 2026. This table is rebuilt from the data every week.
+<!-- backtest:end -->
 
-**Today's risk is low and the model is in the green zone.** On 30 Oct 2026, 1-day 99% VaR is $6.6M (0.66% of NAV), 55% of the $12M limit. Expected shortfall is $8.8M. The model was breached twice in the last 250 days. Volatility over the last 63 days is 4.4% a year, compared with 7.1% on average since 1999.
+Currency returns have fatter tails than a normal distribution, so the EWMA model is too optimistic on bad days. Plain historical VaR reacts too slowly when markets change. Filtered historical simulation keeps the real shape of past returns but scales them to today's volatility. It has the exception rate closest to 1% and spends about half as much time in the Basel yellow zone, for roughly the same average VaR. Its Kupiec p-value sits close to the 5% cut-off, so whether it formally passes can flip with a few weeks of new data: it passed with data to October 2026 and narrowly failed after the November 2026 dollar rally. I treat it as the best of the three, not a finished model.
+
+<!-- latest:start -->
+**Latest report (23 Nov 2026).** 1-day 99% VaR is $8.1M (0.81% of NAV), 67% of the $12.0M limit. Expected shortfall is $8.9M. The model was breached 3 times in the last 250 days (Green zone). Volatility over the last 63 days is 4.7% a year, compared with 7.1% on average since 1999. Over the last month the fund's currencies moved -2.6% against the dollar.
+<!-- latest:end -->
 
 **Past crises would cost $130-155M on today's portfolio.** Replaying real currency moves:
 
@@ -50,11 +56,11 @@ These losses are more than 20 times the daily VaR. VaR describes a normal bad da
 
 **Hedging half the exposure cuts risk in half.** A 50% hedge brings volatility from 7.1% to 3.6%, the worst calendar year from -11.0% to -5.6%, and the worst peak-to-trough fall from -34.3% to -18.5%.
 
-**Diversification across currencies is limited.** The euro, Danish krone, Swiss franc and Swedish krona move closely together. EUR is 32% of the portfolio but 33% of VaR. The average correlation between the fund's currencies over the last 63 days is 0.53.
+**Diversification across currencies is limited.** The euro, Danish krone, Swiss franc and Swedish krona move closely together. EUR is 32% of the portfolio but usually a third or more of VaR, because the other European currencies add to the same risk.
 
 ## What I would recommend
 
-1. **Use filtered historical simulation for the daily VaR.** It is the only one of the three that passes backtesting, at the same capital cost as plain historical VaR.
+1. **Use filtered historical simulation for the daily VaR, and keep backtesting it.** It is the closest of the three to the 1% target at the same capital cost. Its Kupiec result is borderline, so the next step is to test a fatter-tailed version (for example Student-t innovations) out of sample.
 2. **Report VaR and stress results together.** The crisis scenarios are more than 20 times the daily VaR. A limit based only on VaR would miss slow, months-long dollar rallies like 2008 and 2022.
 3. **Consider a partial hedge (around 50%)** if the fund's goal is equity exposure rather than currency exposure. It halves currency risk. The cost depends on interest-rate differences, which this project doesn't model.
 4. **Treat the European currencies as one risk block** when setting limits, because they move together.
@@ -96,11 +102,11 @@ python -m pytest
 PYTHONPATH=src python -m fxrisk.report     # writes report/
 ```
 
-CI runs the tests and rebuilds the report on every push, then checks that the numbers match the committed report.
+CI runs the tests and rebuilds the report on every push, then checks that the numbers match the committed report. A scheduled workflow (`.github/workflows/refresh.yml`) downloads the latest Fed rates every Monday, rebuilds the report and the numbers in this README, and commits the update if anything changed.
 
 ## Data source
 
-Board of Governors of the Federal Reserve System, H.10 Foreign Exchange Rates (noon buying rates in New York), daily, via FRED and the [datasets/exchange-rates](https://github.com/datasets/exchange-rates) mirror (PDDL). Data through 30 Oct 2026.
+Board of Governors of the Federal Reserve System, H.10 Foreign Exchange Rates (noon buying rates in New York), daily, via FRED and the [datasets/exchange-rates](https://github.com/datasets/exchange-rates) mirror (PDDL). Updated weekly; the report shows the latest date.
 
 ## Limitations
 

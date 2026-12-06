@@ -56,6 +56,40 @@ def table(df: pd.DataFrame, fmt: dict, cls: dict | None = None) -> str:
     return f"<table><tr>{head}</tr>{''.join(rows)}</table>"
 
 
+
+def replace_block(text: str, name: str, body: str) -> str:
+    """Replace the text between <!-- name:start --> and <!-- name:end -->."""
+    start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
+    i, j = text.index(start) + len(start), text.index(end)
+    return text[:i] + "\n" + body.strip() + "\n" + text[j:]
+
+
+def update_readme(bt_table: pd.DataFrame, latest: dict) -> None:
+    """Keep the numbers in README.md in step with the latest report."""
+    path = ROOT / "README.md"
+    rows = ["| Model | Exceptions | Rate | Kupiec p-value | Days in Basel yellow/red zone | Average VaR |",
+            "|---|---:|---:|---:|---:|---:|"]
+    for _, r in bt_table.iterrows():
+        rows.append(f"| {r['Model']} | {r['Exceptions']:,} | {r['Exception rate']:.2%} | "
+                    f"{r['Kupiec p-value']:.3f} ({r['Result'].lower()}) | {r['Days in yellow or red zone']:.0%} | "
+                    f"{usd(r['Average VaR'])} |")
+    rows.append("")
+    rows.append(f"{latest['days']:,} trading days tested, {latest['start']:%b %Y} - {latest['asof']:%b %Y}. "
+                "This table is rebuilt from the data every week.")
+    latest_md = (
+        f"**Latest report ({latest['asof']:%d %b %Y}).** 1-day 99% VaR is {usd(latest['var'])} "
+        f"({latest['var'] / latest['nav']:.2%} of NAV), {latest['util']:.0%} of the {usd(latest['limit'])} limit. "
+        f"Expected shortfall is {usd(latest['es'])}. The model was breached {latest['exc']} times in the last 250 days "
+        f"({latest['zone']} zone). Volatility over the last 63 days is {latest['vol63']:.1%} a year, compared with "
+        f"{latest['vol_all']:.1%} on average since 1999. Over the last month the fund's currencies moved "
+        f"{latest['month']:+.1%} against the dollar."
+    )
+    text = path.read_text()
+    text = replace_block(text, "backtest", "\n".join(rows))
+    text = replace_block(text, "latest", latest_md)
+    path.write_text(text)
+
+
 def build():
     cfg = load_config()
     W, nav, rk = cfg["weights"], cfg["nav_usd"], cfg["risk"]
@@ -250,6 +284,14 @@ The worst single day in the test was {worst_day:%d %b %Y} ({usd(main.loc[worst_d
 Portfolio weights and the VaR limit are assumptions for illustration, not an actual fund. By Kuat Otarbayev.</footer>
 </div></body></html>"""
     (OUT / "index.html").write_text(page)
+
+    month_ago = px.loc[: asof - pd.DateOffset(months=1)].index[-1]
+    update_readme(bt_table, {
+        "asof": asof, "start": start, "days": int(bt_table["Days tested"].iloc[0]),
+        "var": var_usd, "es": es_usd, "nav": nav, "limit": limit, "util": util,
+        "exc": exc_250, "zone": zone, "vol63": vol_63, "vol_all": float(port.std() * np.sqrt(252)),
+        "month": float((1 + port.loc[month_ago:].iloc[1:]).prod() - 1),
+    })
     print(f"report for {asof:%Y-%m-%d}: VaR {usd(var_usd)}, ES {usd(es_usd)}, {exc_250} exceptions ({zone})")
 
 
