@@ -32,21 +32,30 @@ jobs:
           if [ "$new" -lt "$old" ]; then echo "new file has fewer rows ($new < $old), skipping"; exit 1; fi
           head -1 /tmp/daily.csv | grep -q "Date,Country,Exchange rate"
           mv /tmp/daily.csv data/raw/fed_h10_daily.csv
+          if git diff --quiet -- data/raw/fed_h10_daily.csv; then
+            echo "no new rates this week"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+        id: download
 
       - name: Tests
+        if: steps.download.outputs.changed == 'true'
         run: python -m pytest -q
 
       - name: Rebuild the report and README numbers
+        if: steps.download.outputs.changed == 'true'
         run: PYTHONPATH=src python -m fxrisk.report
 
-      - name: Commit if anything changed
+      - name: Commit the refreshed report
+        if: steps.download.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "Kuat Otarbayev"
           git config user.email "235184842+kuat-oss@users.noreply.github.com"
           git add data report README.md
-          if git diff --cached --quiet; then echo "no new data this week"; exit 0; fi
           last=$(tail -1 data/raw/fed_h10_daily.csv | cut -d, -f1)
           git commit -m "weekly refresh: fed rates through $last"
           git push
