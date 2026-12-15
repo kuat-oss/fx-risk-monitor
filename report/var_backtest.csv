@@ -1,4 +1,4 @@
 Model,Days tested,Exceptions,Exception rate,Kupiec p-value,Result,Days in yellow or red zone,Average VaR
-"EWMA, normal",6433,96,0.014923,0.000217,Fail,0.265351,9952886.305532
-"Historical, 250 days",6433,93,0.014457,0.000757,Fail,0.312762,10507470.676666
-Filtered historical simulation,6433,81,0.012591,0.044639,Fail,0.162133,10607713.929478
+"EWMA, normal",6441,96,0.014905,0.000226,Fail,0.265021,9950195.112489
+"Historical, 250 days",6441,93,0.014439,0.000787,Fail,0.312374,10503130.125572
+Filtered historical simulation,6441,81,0.012576,0.04576,Fail,0.161931,10604637.123243

@@ -27,16 +27,16 @@ Tools: SQL (DuckDB), Python (pandas, NumPy, SciPy), pytest, GitHub Actions.
 | Model | Exceptions | Rate | Kupiec p-value | Days in Basel yellow/red zone | Average VaR |
 |---|---:|---:|---:|---:|---:|
 | EWMA, normal | 96 | 1.49% | 0.000 (fail) | 27% | $10.0M |
-| Historical, 250 days | 93 | 1.45% | 0.001 (fail) | 31% | $10.5M |
-| Filtered historical simulation | 81 | 1.26% | 0.045 (fail) | 16% | $10.6M |
+| Historical, 250 days | 93 | 1.44% | 0.001 (fail) | 31% | $10.5M |
+| Filtered historical simulation | 81 | 1.26% | 0.046 (fail) | 16% | $10.6M |
 
-6,433 trading days tested, Mar 2001 - Nov 2026. This table is rebuilt from the data every week.
+6,441 trading days tested, Mar 2001 - Dec 2026. This table is rebuilt from the data every week.
 <!-- backtest:end -->
 
 Currency returns have fatter tails than a normal distribution, so the EWMA model is too optimistic on bad days. Plain historical VaR reacts too slowly when markets change. Filtered historical simulation keeps the real shape of past returns but scales them to today's volatility. It has the exception rate closest to 1% and spends about half as much time in the Basel yellow zone, for roughly the same average VaR. Its Kupiec p-value sits close to the 5% cut-off, so whether it formally passes can flip with a few weeks of new data: it passed with data to October 2026 and narrowly failed after the November 2026 dollar rally. I treat it as the best of the three, not a finished model.
 
 <!-- latest:start -->
-**Latest report (23 Nov 2026).** 1-day 99% VaR is $8.1M (0.81% of NAV), 67% of the $12.0M limit. Expected shortfall is $8.9M. The model was breached 3 times in the last 250 days (Green zone). Volatility over the last 63 days is 4.7% a year, compared with 7.1% on average since 1999. Over the last month the fund's currencies moved -2.6% against the dollar.
+**Latest report (04 Dec 2026).** 1-day 99% VaR is $7.6M (0.76% of NAV), 63% of the $12.0M limit. Expected shortfall is $8.9M. The model was breached 3 times in the last 250 days (Green zone). Volatility over the last 63 days is 4.9% a year, compared with 7.1% on average since 1999. Over the last month the fund's currencies moved -3.1% against the dollar.
 <!-- latest:end -->
 
 **Past crises would cost $130-155M on today's portfolio.** Replaying real currency moves:
