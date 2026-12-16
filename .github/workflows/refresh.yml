@@ -55,7 +55,7 @@ jobs:
         run: |
           git config user.name "Kuat Otarbayev"
           git config user.email "235184842+kuat-oss@users.noreply.github.com"
-          git add data report README.md
+          git add data docs/report README.md
           last=$(tail -1 data/raw/fed_h10_daily.csv | cut -d, -f1)
           git commit -m "weekly refresh: fed rates through $last"
           git push

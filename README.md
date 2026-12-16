@@ -88,7 +88,7 @@ src/fxrisk/data.py              loads and aligns rates, reads config.yml
 src/fxrisk/risk.py              portfolio returns, historical / EWMA / filtered historical VaR,
                                 expected shortfall, VaR contributions, Kupiec test, Basel zones
 src/fxrisk/scenarios.py         stress scenarios, hedge ratios, rolling correlation
-src/fxrisk/report.py            builds report/index.html, charts and csv tables
+src/fxrisk/report.py            builds docs/report/index.html, charts and csv tables
 tests/                          pytest
 ```
 
@@ -99,7 +99,7 @@ To change the fund, edit `config.yml` (weights, NAV, VaR limit, confidence level
 ```bash
 pip install -r requirements.txt
 python -m pytest
-PYTHONPATH=src python -m fxrisk.report     # writes report/
+PYTHONPATH=src python -m fxrisk.report     # writes docs/report/
 ```
 
 CI runs the tests and rebuilds the report on every push, then checks that the numbers match the committed report. A scheduled workflow (`.github/workflows/refresh.yml`) downloads the latest Fed rates every Monday, rebuilds the report and the numbers in this README, and commits the update if anything changed.

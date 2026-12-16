@@ -26,4 +26,4 @@ jobs:
         run: PYTHONPATH=src python -m fxrisk.report
 
       - name: Report numbers match the committed report
-        run: git diff --exit-code --stat -- report/*.csv
+        run: git diff --exit-code --stat -- docs/report/*.csv

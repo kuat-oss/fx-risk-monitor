@@ -1,4 +1,4 @@
-"""Build the daily FX risk report (report/index.html + charts + csv tables).
+"""Build the daily FX risk report (docs/report/index.html + charts + csv tables).
 
 usage: python -m fxrisk.report
 """
@@ -18,7 +18,7 @@ from scipy import stats  # noqa: E402
 from fxrisk import risk, scenarios  # noqa: E402
 from fxrisk.data import ROOT, connect, daily_returns, load_config, usd_per_unit  # noqa: E402
 
-OUT = ROOT / "report"
+OUT = ROOT / "docs" / "report"
 BLUE, RED, GREY, ORANGE, GREEN = "#2f6fdb", "#cf4a3f", "#8a8f98", "#e8833a", "#3b9c6e"
 plt.rcParams.update({"figure.dpi": 120, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.grid": True, "grid.alpha": 0.25, "font.size": 9})
